@@ -38,7 +38,7 @@ export default function Index() {
         <div className="w-full max-w-lg mx-auto">
           {/* App Logo & Name */}
           <div className="flex items-center justify-center gap-3 mb-6">
-            <img src="/logo.png" alt="Matte Kul" className="w-12 h-12 rounded-xl" />
+            <img src="/logo.png" alt="" className="w-12 h-12 rounded-xl" />
             <h1 className="text-2xl font-bold text-white">Multiply Magic</h1>
           </div>
 
@@ -78,7 +78,7 @@ export default function Index() {
                 />
               </GameCard>
 
-              <div className="flex justify-center gap-2 mb-8">
+              <div className="flex flex-wrap justify-center gap-2 mb-8">
                 {[...Array(score)].map((_, i) => (
                   <Star key={i} className="w-6 h-6 text-yellow-400 animate-celebrate" />
                 ))}
@@ -86,9 +86,7 @@ export default function Index() {
             </>
           )}
 
-          <GameCard className="mt-8">
-            <ScoreHistory />
-          </GameCard>
+          <ScoreHistory card />
 
           {/* Footer */}
           <footer className="mt-8 text-center text-white/60 text-sm">

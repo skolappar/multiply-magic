@@ -15,9 +15,9 @@ export function SettingsContent({
 }: SettingsContentProps) {
   const allTables = Array.from({ length: 10 }, (_, i) => i + 1);
   const questionParts = [
-    { value: "first", label: "First Number" },
-    { value: "second", label: "Second Number" },
-    { value: "result", label: "Result" },
+    { value: "first", label: "Första talet saknas" },
+    { value: "second", label: "Andra talet saknas" },
+    { value: "result", label: "Svaret saknas" },
   ];
 
   const allTablesSelected = selectedTables.length === 10;
@@ -42,7 +42,7 @@ export function SettingsContent({
     <div className="p-4">
       <div className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-x-2 mb-2">
-          <h3 className="text-lg font-semibold">Multiplication Tables</h3>
+          <h3 className="text-lg font-semibold">Gångertabeller</h3>
           <div className="flex gap-2">
             <Button
               variant="ghost"
@@ -51,7 +51,7 @@ export function SettingsContent({
               disabled={allTablesSelected}
               className="text-xs h-7"
             >
-              Select All
+              Välj alla
             </Button>
             <Button
               variant="ghost"
@@ -60,14 +60,14 @@ export function SettingsContent({
               disabled={selectedTables.length <= 1}
               className="text-xs h-7"
             >
-              Clear
+              Rensa
             </Button>
           </div>
         </div>
         <p className="text-sm text-muted-foreground mb-3">
           {allTablesSelected 
-            ? "✨ All tables selected (random mode). Tap to focus on specific ones!" 
-            : `Practicing ${selectedTables.length} table${selectedTables.length !== 1 ? 's' : ''}`}
+            ? "✨ Alla tabeller är med, i blandad ordning. Tryck på en tabell för att öva på den." 
+            : `Du övar på ${selectedTables.length} ${selectedTables.length !== 1 ? 'tabeller' : 'tabell'}`}
         </p>
         <div className="grid grid-cols-5 gap-2">
           {allTables.map((table) => (
@@ -84,11 +84,11 @@ export function SettingsContent({
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold mb-2">Question Types</h3>
+        <h3 className="text-lg font-semibold mb-2">Vad ska saknas?</h3>
         <p className="text-sm text-muted-foreground mb-3">
           {allQuestionTypesSelected 
-            ? "🎲 Random mode active. Tap to choose specific types!" 
-            : `${allowedQuestionParts.length} type${allowedQuestionParts.length !== 1 ? 's' : ''} selected`}
+            ? "🎲 Alla sorter blandas. Tryck för att välja bara en sort." 
+            : `${allowedQuestionParts.length} ${allowedQuestionParts.length !== 1 ? 'sorter valda' : 'sort vald'}`}
         </p>
         <div className="grid grid-cols-1 gap-2">
           {questionParts.map(({ value, label }) => (

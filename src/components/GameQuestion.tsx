@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Smile, Frown } from "lucide-react";
 
@@ -39,12 +40,25 @@ export function GameQuestion({
     }
   })();
 
+  /* One message per answer: icon and text from the same entry, not a new pick at every render */
+  const message = useMemo(
+    () => (isCorrect === null ? null : isCorrect ? getSuccessMessage() : getEncouragementMessage()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isCorrect, num1, num2, questionPart],
+  );
+  /* The chosen number; a wrong one is struck through, beside the right one in green */
+  const chosen = (
+    <span className={`w-24 ${isCorrect === false ? "line-through decoration-red-400 text-red-300" : ""}`}>
+      {selectedAnswer !== null ? selectedAnswer : "?"}
+    </span>
+  );
+
   return (
     <div className="text-center">
       <div className="text-4xl font-bold mb-6 text-white flex items-center justify-center gap-4">
         {questionPart === "first" ? (
           <div className="flex items-center gap-2">
-            <span className="w-24">{selectedAnswer !== null ? selectedAnswer : "?"}</span>
+            {chosen}
             {isCorrect === false && (
               <span className="text-green-500">{correctAnswer}</span>
             )}
@@ -55,7 +69,7 @@ export function GameQuestion({
         <span>×</span>
         {questionPart === "second" ? (
           <div className="flex items-center gap-2">
-            <span className="w-24">{selectedAnswer !== null ? selectedAnswer : "?"}</span>
+            {chosen}
             {isCorrect === false && (
               <span className="text-green-500">{correctAnswer}</span>
             )}
@@ -66,7 +80,7 @@ export function GameQuestion({
         <span>=</span>
         {questionPart === "result" ? (
           <div className="flex items-center gap-2">
-            <span className="w-24">{selectedAnswer !== null ? selectedAnswer : "?"}</span>
+            {chosen}
             {isCorrect === false && (
               <span className="text-green-500">{correctAnswer}</span>
             )}
@@ -83,7 +97,7 @@ export function GameQuestion({
             onClick={() => onOptionClick(option)}
             disabled={isCorrect !== null}
             variant="outline"
-            className={`text-base md:text-2xl font-bold aspect-square min-h-[40px] md:min-h-[80px] select-none active:scale-95 touch-manipulation ${
+            className={`w-full h-auto p-0 text-xl md:text-2xl font-bold aspect-square select-none active:scale-95 touch-manipulation ${
               selectedAnswer === option
                 ? isCorrect === true
                   ? "bg-green-500 hover:bg-green-600"
@@ -105,14 +119,14 @@ export function GameQuestion({
               <>
                 <Smile className="w-6 h-6" />
                 <span className="animate-bounce">
-                  {getSuccessMessage().icon} {getSuccessMessage().text}
+                  {message?.icon} {message?.text}
                 </span>
               </>
             ) : (
               <>
                 <Frown className="w-6 h-6" />
                 <span>
-                  {getEncouragementMessage().icon} {getEncouragementMessage().text}
+                  {message?.icon} {message?.text}
                 </span>
               </>
             )}

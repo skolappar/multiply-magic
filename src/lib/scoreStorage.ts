@@ -24,7 +24,7 @@ export const scoreStorage = {
     const newEntry: ScoreEntry = {
       id: scoreHistory.length + 1,
       score,
-      timestamp: new Date().toLocaleTimeString([], { 
+      timestamp: new Date().toLocaleTimeString("sv-SE", { 
         hour: "2-digit", 
         minute: "2-digit" 
       }),

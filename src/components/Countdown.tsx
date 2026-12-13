@@ -29,7 +29,7 @@ export function Countdown({ onComplete }: CountdownProps) {
           textShadow: "0 0 40px rgba(255,255,255,0.5)",
         }}
       >
-        {count === 0 ? "Go!" : count}
+        {count === 0 ? "Kör!" : count}
       </div>
     </div>
   );

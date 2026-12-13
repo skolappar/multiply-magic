@@ -91,7 +91,8 @@ export function GameHeader({
             size="icon"
             onClick={handleMuteToggle}
             className="bg-transparent border-2 border-white text-white hover:bg-white/20"
-            title={muted ? "Unmute" : "Mute"}
+            title={muted ? "Slå på ljudet" : "Stäng av ljudet"}
+            aria-label={muted ? "Slå på ljudet" : "Stäng av ljudet"}
           >
             {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
           </Button>
@@ -100,7 +101,8 @@ export function GameHeader({
             size="icon"
             onClick={onStartOver}
             className="bg-transparent border-2 border-white text-white hover:bg-white/20"
-            title="Reset"
+            title="Börja om"
+            aria-label="Börja om"
           >
             <RotateCcw className="w-5 h-5" />
           </Button>
@@ -111,13 +113,14 @@ export function GameHeader({
                 variant="outline"
                 size="icon"
                 className="bg-transparent border-2 border-white text-white hover:bg-white/20"
-                title="Settings"
+                title="Inställningar"
+                aria-label="Inställningar"
               >
                 <Settings2 className="w-5 h-5" />
               </Button>
             </SheetTrigger>
             <SheetContent>
-              <SheetTitle className="sr-only">Settings</SheetTitle>
+              <SheetTitle className="sr-only">Inställningar</SheetTitle>
               <SettingsContent
                 selectedTables={selectedTables}
                 onTableToggle={onTableToggle}

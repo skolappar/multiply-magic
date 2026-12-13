@@ -50,7 +50,7 @@ export function getSuccessMessage(): { text: string; icon: string } {
     { text: "Härligt! Hjärnan blir starkare av det här!", icon: "🧠" },
     { text: "Toppen! Du är helt glödhet idag!", icon: "🔥" },
     { text: "Briljant! Du får matte att se lätt ut!", icon: "✨" },
-    { text: "Ofattbart bra! Du är en mattstjärna!", icon: "🌈" },
+    { text: "Ofattbart bra! Du är en mattestjärna!", icon: "🌈" },
     { text: "Fenomenalt! Fortsätt precis så!", icon: "🎯" },
     { text: "Utmärkt! All träning ger resultat!", icon: "🎨" },
     { text: "Perfekt! Ingen stoppar dig!", icon: "🚀" },
